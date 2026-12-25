@@ -207,6 +207,7 @@ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000
 .rc button i{width:64px;height:64px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font-style:normal;font-size:1.5rem;padding-left:4px;transition:transform .25s,background .25s}
 .rc button:hover i{transform:scale(1.12);background:rgba(201,162,75,.3)}
 .rm .rtrack{overflow-x:auto}
+.rph{position:absolute;left:0;right:0;bottom:0;padding:2.4rem .6rem .9rem;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;font-weight:800;font-size:.85rem;line-height:1.55;text-align:center;letter-spacing:.02em;pointer-events:none}
 /* 5. қадамлар */
 #steps{height:340vh}
 #steps .stick{flex-direction:column;align-items:stretch;justify-content:flex-start;padding:9vh 6vw 0}
@@ -432,8 +433,8 @@ document.documentElement.style.setProperty('--logo','url('+FOTO.logo+')');docume
     <div class="info">
       <div><b>Манзил</b>Тошкент вилояти, Юқори Чирчиқ тумани, Янги бозор</div>
       <div><b>Иш вақти</b>Telegram орқали сўранг</div>
-      <div><b>Телефон</b><a id="ph1"></a> · <a id="ph2"></a></div>
-      <div><b>Instagram</b><a id="ig" target="_blank" rel="noopener"></a> · <a id="ig2" target="_blank" rel="noopener"></a></div>
+      <div><b>Телефон</b><a id="ph1"></a><br><a id="ph2"></a></div>
+      <div><b>Instagram</b><a id="ig" target="_blank" rel="noopener"></a><br><a id="ig2" target="_blank" rel="noopener"></a></div>
     </div>
     <a class="btn big-btn" data-order="Умумий буюртма" target="_blank" rel="noopener">Буюртма бериш</a>
   </div>
@@ -481,7 +482,7 @@ $$('[data-order]').forEach(a=>a.href=orderURL(a.dataset.order));
 
 /* Instagram Reels: энг кўп кўрилган 20 таси (босилганда ёнади) */
 const REELS=["DhLfJUgt-nR","DhMpP40KsAG","DhNLcUENSQg","DhQ1wM-NAEU","DhRBxHeRsYv","DhLbJA7Bz35","DhFx5BxwrBJ","DhLbydplgIU","DhSbryNAGmE","DhLVWQsACu7","DhLVavwOHw_","DhNErl8hGga","DhVrmMkAML8","DhNgLeOTylQ","DhLb_kptUKS","DhRxYH5NhA2","DhNXG-cBlT5","DhDPr7nBWki","DhU_wM3gisN","DhF0W_wiOWQ"];
-$('#rtrack').innerHTML=REELS.map((id,i)=>`<a class="rc" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener"><button tabindex="-1" style="pointer-events:none"><i>▶</i><span>Видео ${i+1}</span></button></a>`).join('');
+$('#rtrack').innerHTML=REELS.map((id,i)=>`<a class="rc" href="https://www.instagram.com/reel/${id}/" target="_blank" rel="noopener"><button tabindex="-1" style="pointer-events:none"><i>▶</i><span>Видео ${i+1}</span></button><div class="rph">${CONTACT.phone.map(phoneFmt).join('<br>')}</div></a>`).join('');
 
 /* Лента */
 $('#mq1').innerHTML=Array(10).fill('<span>Alina Collection ✦ Аёллар кийими ✦ </span>').join('');
